@@ -1,0 +1,24 @@
+name: freshness
+
+# Once a day: reads the review date of the edition the live site is serving (its deployed data.json)
+# and fails if that edition is more than nine days old. Editions are weekly, so a failure means a week
+# was missed or an edition is waiting to be merged.
+
+on:
+  schedule:
+    - cron: "23 13 * * *" # 13:23 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-edition-age:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node scripts/check-freshness.cjs --max-days 9

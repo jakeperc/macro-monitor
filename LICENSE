@@ -1,0 +1,57 @@
+This repository carries two licenses, plus the licenses of the third-party files listed at the end.
+
+CODE: MIT License
+
+Applies to everything in this repository except the text and data listed below and the
+third-party files listed at the end.
+
+Copyright (c) 2026 Jake Percy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+TEXT AND DATA: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Applies to:
+- the monitor's written content: the narrative, explanations and labels its pages display
+  (src/scripts/monitor.js, src/scripts/reading-copy.js, src/index.html) and the plain-text
+  description in src/llms.txt.tpl;
+- the documentation: README.md, CLAUDE.md and docs/;
+- the data files: src/data.json, archive/editions/ and tests/fixtures/, and the share card
+  src/og-image.png with src/og-image.json.
+Where one file holds both code and text, its code is under the MIT License above and the
+text it displays is under CC BY 4.0.
+
+You may share and adapt the text and data for any purpose, including commercially,
+provided you give appropriate credit ("Percy, J. Digital Asset Macro & Policy Monitor,
+https://github.com/jakeperc/macro-monitor"), link to the license, and indicate if changes
+were made. Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The observations in the data files come from public third-party sources (Federal Reserve
+Economic Data, DefiLlama, CoinGecko, the Federal Register and U.S. agency websites) and
+remain subject to those sources' own terms; this license covers the author's selection,
+arrangement and text. Interpretations are the author's assessment, provided without
+warranty of any kind. Nothing here is investment, legal or tax advice.
+
+THIRD-PARTY FILES (not covered by the licenses above)
+
+- src/fonts/: IBM Plex Sans and IBM Plex Mono, Copyright IBM Corp., under the SIL Open
+  Font License 1.1. Full texts: src/fonts/LICENSE-IBM-Plex.txt and
+  src/fonts/LICENSE-IBM-Plex-Sans.txt.
+- src/vendor/three.core.js and src/vendor/three.module.min.js: three.js, Copyright
+  three.js authors, under the MIT License. Full text: src/vendor/THREE-LICENSE.txt.

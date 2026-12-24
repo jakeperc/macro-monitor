@@ -1,0 +1,49 @@
+{
+  "edition": 6,
+  "reviewedAt": "2026-12-23",
+  "stamp": "Edition 6, 23 Dec 2026",
+  "note": "Drafted by Claude, approved by Jake Percy before publication.",
+  "url": "macro-monitor.jakepercy.com",
+  "readings": [
+    {
+      "question": "Is money getting easier?",
+      "answer": "Yes",
+      "direction": "Tailwind",
+      "figure": [
+        "Reserves $2.996tn",
+        "+0.5% in four weeks"
+      ],
+      "measured": true
+    },
+    {
+      "question": "Are dollars moving onchain?",
+      "answer": "No, leaving",
+      "direction": "Headwind",
+      "figure": [
+        "USDT + USDC $238.9bn",
+        "−1.89% in 30 days"
+      ],
+      "measured": true
+    },
+    {
+      "question": "Are markets calm?",
+      "answer": "Partly",
+      "direction": "Neutral",
+      "figure": [
+        "30-day volatility",
+        "BTC 89%, ETH 77%"
+      ],
+      "measured": true
+    },
+    {
+      "question": "Are the rules getting clearer?",
+      "answer": "Yes",
+      "direction": "Tailwind",
+      "figure": [
+        "2 final rules, 5 proposed",
+        "Our judgment"
+      ],
+      "measured": false
+    }
+  ]
+}

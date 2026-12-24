@@ -1,0 +1,61 @@
+name: pages
+
+# Builds, verifies and publishes the site to GitHub Pages on every push to main. An edition reaches main
+# only through the owner's merge, so this deploy is the publication step.
+#
+# APPROVED_AT is the date the edition's content (src/data.json, src/scripts/monitor.js) last changed on
+# main's first-parent history: the merge date. Every page stamps it as "approved for publication by Jake
+# Percy on <date>". It needs the full history, hence fetch-depth 0.
+#
+# Nothing deploys unless npm run verify passes on the commit being published: a push that fails it
+# leaves the live site as it was.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Approval date (when the edition's content landed on main)
+        run: |
+          approved="$(git log -1 --first-parent --format=%cs -- src/data.json src/scripts/monitor.js)"
+          if [ -z "$approved" ]; then
+            echo "::error::No commit on main's first-parent history touches the edition's content."
+            exit 1
+          fi
+          echo "APPROVED_AT=$approved" >> "$GITHUB_ENV"
+          echo "Approved for publication on $approved"
+      - run: npm run verify
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

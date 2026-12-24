@@ -1,0 +1,48 @@
+# Runs on every pull request, and by hand. Rebuilds dist/ from src/, runs the tests, the output checks
+# and the stale-wording lint, then keeps the built site as a downloadable artifact for review.
+# Publishing is pages.yml's job, on the merge to main.
+#
+# A pull request from an edition/* branch also has to keep to the edition files (docs/AUTOMATION.md),
+# and its narrative is linted against the base branch's copy, so a line saying "last edition" that was
+# not rewritten fails.
+name: verify
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm run verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+  edition-files:
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'edition/')
+    runs-on: ubuntu-latest
+    env:
+      BASE_REF: ${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Only edition files changed
+        run: node scripts/check-edition-files.cjs "origin/$BASE_REF" HEAD
+      - name: No edition-relative wording left unchanged since the base branch
+        run: |
+          git show "origin/$BASE_REF:src/scripts/monitor.js" > "$RUNNER_TEMP/base-monitor.js"
+          node scripts/lint-narrative.cjs --baseline "$RUNNER_TEMP/base-monitor.js"

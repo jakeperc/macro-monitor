@@ -1,0 +1,22 @@
+{
+  "name": "jakepercy-digital-asset-monitor",
+  "version": "2.2.0",
+  "private": true,
+  "description": "Source project for the Jake Percy Digital Asset Macro & Policy Monitor",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/metrics.test.cjs tests/fetch.test.cjs tests/reading-copy.test.cjs tests/llms.test.cjs tests/narrative.test.cjs tests/lint.test.cjs tests/policy-check.test.cjs tests/workflows.test.cjs tests/claims.test.cjs tests/lint-neutral.test.cjs tests/charts.test.cjs tests/pages.test.cjs",
+    "verify": "npm run build && npm test && node scripts/verify-build.cjs && node scripts/check-claims.cjs && node scripts/lint-neutral.cjs && node scripts/lint-narrative.cjs",
+    "fetch": "node scripts/fetch-data.cjs",
+    "preview": "node scripts/preview.cjs",
+    "format": "npx --yes prettier@3.3.3 --write \"src/scripts/*.js\" \"scripts/*.cjs\" \"tests/*.cjs\"",
+    "og": "node scripts/og-card.cjs",
+    "check-policy": "node scripts/check-policy.cjs",
+    "check-claims": "node scripts/check-claims.cjs",
+    "lint-neutral": "node scripts/lint-neutral.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
