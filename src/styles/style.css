@@ -262,7 +262,7 @@
   .point{display:grid;gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}
   .point p{max-width:68ch;color:var(--ink-2);line-height:1.65}
   .view-triggers{display:grid;gap:28px 48px;margin-top:20px}
-  .trigger{padding-top:14px;border-top:3px solid var(--tone-mark)}
+  .trigger{padding:14px 16px;border-radius:8px;background:color-mix(in srgb,var(--tone-mark) 10%,var(--paper))}
   .trigger p{max-width:62ch;margin-top:6px;color:var(--ink-2)}
   .limitations{margin-top:44px;border-bottom:1px solid var(--line-2)}
   /* ---- Overview: the chain ---- */
